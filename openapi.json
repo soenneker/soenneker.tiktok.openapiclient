@@ -16,6 +16,224 @@
     }
   ],
   "paths": {
+    "/v2/post/publish/cancel/": {
+      "post": {
+        "operationId": "PostV2PostPublishCancel",
+        "summary": "PostV2PostPublishCancel",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-cancel-url-pull"
+        },
+        "x-tiktok-scopes": "video.publish , video.upload",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_publish_id: The publish_id doesn\u0027t exist.\npublish_not_cancellable: The task for this publish_id is already in a final state.\ntoken_not_authorized_for_specified_publish_id: The access token isn\u0027t authorized to cancel this post.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.upload or video.publish scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "url_ownership_unverified: The domain or URL prefix of the media URL isn\u0027t verified for your app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "internal_error: A TikTok server or network error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCancelResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV2PostPublishCancelRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/post/publish/collab/initiation_eligibility/": {
+      "get": {
+        "operationId": "GetV2PostPublishCollabInitiationEligibility",
+        "summary": "GetV2PostPublishCollabInitiationEligibility",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-check-collab-eligibility"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInitiationEligibilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The request contains a malformed authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInitiationEligibilityResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInitiationEligibilityResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInitiationEligibilityResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInitiationEligibilityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/post/publish/check_username/": {
+      "get": {
+        "operationId": "GetV2PostPublishCheckUsername",
+        "summary": "GetV2PostPublishCheckUsername",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-check-invitee-username"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCheckUsernameResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The username is missing from the query string or its format is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCheckUsernameResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCheckUsernameResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCheckUsernameResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCheckUsernameResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "creator_username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "TikTok username without the @ prefix. Matching ignores case and trims leading and trailing whitespace. Use the username rather than the display name.",
+              "x-tiktok-required": "Yes"
+            }
+          }
+        ]
+      }
+    },
     "/v2/post/publish/video/init/": {
       "post": {
         "operationId": "PostV2PostPublishVideoInit",
@@ -23,7 +241,7 @@
         "externalDocs": {
           "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post"
         },
-        "x-tiktok-scopes": "video.publish",
+        "x-tiktok-scopes": "video.publish . Requests that include post_info.collab also require video.collab .",
         "responses": {
           "200": {
             "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
@@ -36,17 +254,7 @@
             }
           },
           "400": {
-            "description": "invalid_param: Check error message for details.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostV2PostPublishVideoInitResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "spam_risk_too_many_posts: The daily post cap from the API is reached for the current user.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nreached_active_user_cap: The daily quota for active publishing users from your client is reached.\nunaudited_client_can_only_post_to_private_accounts: Unaudited clients can only post to a private account. The publish attempt will be blocked when calling /publish/video/init/.\nurl_ownership_unverified: To use PULL_FROM_URL as the video transfer method, the developer must verify the ownership of the URL prefix or domain. Refer to this doc for more details.\nprivacy_level_option_mismatch: privacy_level is not specified or not among the options from the privacy_level_options returned in /publish/creator_info/query/ API. All clients are required to correctly display the creator account\u0027s privacy level options and honor the users\u0027 choice. Occurances of this error for product-use applications suggest violations to TikTok\u0027s product-use guidance.",
+            "description": "invalid_param: A parameter is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -56,7 +264,17 @@
             }
           },
           "401": {
-            "description": "access_token_invalid: The access_token is invalid or has expired.\nscope_not_authorized: The access_token does not bear user\u0027s grant on video.publish scope",
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.publish scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishVideoInitResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "privacy_level_option_mismatch: privacy_level is missing or isn\u0027t one of the privacy_level_options returned by Query Creator Info. Repeated occurrences in a production app suggest a violation of TikTok\u0027s product-use guidance.\nreached_active_user_cap: Your app has reached its daily quota of active publishing users.\nspam_risk_too_many_posts: The user has reached the daily cap for posts made through the API.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nunaudited_client_can_only_post_to_private_accounts: Your app hasn\u0027t passed the Content Posting API audit, so it can post only to private accounts.\nurl_ownership_unverified: source is PULL_FROM_URL , but the domain or URL prefix of video_url isn\u0027t verified for your app.",
             "content": {
               "application/json": {
                 "schema": {
@@ -66,7 +284,7 @@
             }
           },
           "429": {
-            "description": "rate_limit_exceeded: Your request is blocked due to exceeding the API rate limit.",
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -76,7 +294,7 @@
             }
           },
           "5XX": {
-            "description": ": TikTok server or network error. Try again later.",
+            "description": "N/A: A TikTok server or network error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -98,6 +316,202 @@
         }
       }
     },
+    "/v2/collab/invitation/status/get/": {
+      "post": {
+        "operationId": "PostV2CollabInvitationStatusGet",
+        "summary": "PostV2CollabInvitationStatusGet",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-collab-invitation-status"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The request contains an invalid post ID or a malformed authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "permission_denied: The authorized user does not own this post.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "post_not_found: The post is missing, deleted, or unavailable as a video the creator can manage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV2CollabInvitationStatusGetRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/discovery/cml/trending_list/": {
+      "get": {
+        "operationId": "GetV2DiscoveryCmlTrendingList",
+        "summary": "GetV2DiscoveryCmlTrendingList",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-popular-tracks"
+        },
+        "x-tiktok-scopes": "discovery.cml.read",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: genre , country_code , or date_range isn\u0027t supported, or there are no trending tracks for the combination. In the second case, error.message is \u0022No trending items found for the given parameters.\u0022",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The client access token is missing, invalid, or expired, or the request used a user access token.\nscope_not_authorized: Your app isn\u0027t approved for the discovery.cml.read scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "client_not_authorized: Your app isn\u0027t approved for the Content Posting API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: Your app has sent more than 50 requests in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: An internal error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2DiscoveryCmlTrendingListResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The genre to filter by. See Supported genres . URL-encode values that contain \u0026 or / . Default: ALL .",
+              "x-tiktok-required": "No"
+            }
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The country or region, as a two-letter ISO 3166-1 alpha-2 code, or ALL . Default: US .",
+              "x-tiktok-required": "No"
+            }
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "The time window in which the tracks were popular. One of: \u2022 1DAY : The last day. \u2022 7DAY : The last 7 days. \u2022 30DAY : The last 30 days. \u2022 90DAY : The last 90 days. Default: 7DAY .",
+              "x-tiktok-required": "No"
+            }
+          }
+        ]
+      }
+    },
     "/v2/post/publish/status/fetch/": {
       "post": {
         "operationId": "PostV2PostPublishStatusFetch",
@@ -105,10 +519,10 @@
         "externalDocs": {
           "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-video-status"
         },
-        "x-tiktok-scopes": "video.upload/video.publish",
+        "x-tiktok-scopes": "video.publish , video.upload",
         "responses": {
           "200": {
-            "description": "Inspect error.code. ok: The request was successful",
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
             "content": {
               "application/json": {
                 "schema": {
@@ -118,7 +532,7 @@
             }
           },
           "400": {
-            "description": "invalid_publish_id: The publish_id does not exist\ntoken_not_authorized_for_specified_publish_id: The access_token does not have authorization to cancel the publish",
+            "description": "invalid_publish_id: The publish_id doesn\u0027t exist.\ntoken_not_authorized_for_specified_publish_id: The access token isn\u0027t authorized for this publish_id .",
             "content": {
               "application/json": {
                 "schema": {
@@ -128,7 +542,7 @@
             }
           },
           "401": {
-            "description": "access_token_invalid: The access_token is invalid or has expired\nscope_not_authorized: The access_token does not bear user\u0027s grant on video.upload or video.publish",
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.upload or video.publish scope.",
             "content": {
               "application/json": {
                 "schema": {
@@ -138,7 +552,7 @@
             }
           },
           "429": {
-            "description": "rate_limit_exceeded: Your request is blocked due to exceeding the API rate limit",
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -148,7 +562,7 @@
             }
           },
           "5XX": {
-            "description": "internal_error: TikTok server or network error. Try again later.",
+            "description": "internal_error: A TikTok server or network error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -170,6 +584,252 @@
         }
       }
     },
+    "/v2/post/publish/collab/post_list/leave/": {
+      "post": {
+        "operationId": "PostV2PostPublishCollabPostListLeave",
+        "summary": "PostV2PostPublishCollabPostListLeave",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-leave-a-collaboration"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The request contains an invalid post ID or a malformed authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "permission_denied: The caller is the initiator or was not invited, the post is no longer visible to them, or either account has blocked the other.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "post_not_found: The post could not be found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "state_conflict: The caller has not accepted the invitation or its current state prevents leaving.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV2PostPublishCollabPostListLeaveRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/post/publish/collab/post_list/": {
+      "get": {
+        "operationId": "GetV2PostPublishCollabPostList",
+        "summary": "GetV2PostPublishCollabPostList",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-list-collab-posts"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The request contains a malformed authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "internal_error: The collaboration index is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabPostListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/post/publish/collab/invitation/": {
+      "get": {
+        "operationId": "GetV2PostPublishCollabInvitation",
+        "summary": "GetV2PostPublishCollabInvitation",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-list-pending-collab-invitations"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The request contains a malformed authorization header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "internal_error: The collaboration index is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV2PostPublishCollabInvitationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/post/publish/content/init/": {
       "post": {
         "operationId": "PostV2PostPublishContentInit",
@@ -177,7 +837,7 @@
         "externalDocs": {
           "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post"
         },
-        "x-tiktok-scopes": "video.publish or video.upload",
+        "x-tiktok-scopes": "video.publish , video.upload",
         "responses": {
           "200": {
             "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
@@ -190,17 +850,7 @@
             }
           },
           "400": {
-            "description": "invalid_param: Check error message for details\napp_version_check_failed: To use MEDIA_UPLOAD post_mode, users\u0027 TikTok APP version must not be less than 31.8",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostV2PostPublishContentInitResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "spam_risk_too_many_posts: The daily post cap from API is reached for the current user\nspam_risk_user_banned_from_posting: The user is banned from making new posts\nspam_risk_too_many_pending_share: The daily upload cap from the API is reached for the current user. To reduce spamming, TikTok limits the number of videos that can be uploaded via API that are not pending approval and posting by the creator. There may be at most 5 pending shares within any 24-hour period.\nreached_active_user_cap: The daily quota for active publishing users from your client is reached\nunaudited_client_can_only_post_to_private_accounts: Unaudited clients can only post to private account. The publish attempt will be blocked when calling /publish/content/init/.\nurl_ownership_unverified: To use PULL_FROM_URL as the content transfer method, developer must verify the ownership of the URL prefix or domain. Learn more about content transfer .\nprivacy_level_option_mismatch: privacy_level is either unspecified or not among the options from the privacy_level_options returned in /publish/creator_info/query/ API. All clients are required to correctly display the creator account\u0027s privacy level options and honor the users\u0027 choice. Occurances of this error for product-use applications suggest violations to TikTok\u0027s product-use guidance.",
+            "description": "app_version_check_failed: post_mode is MEDIA_UPLOAD , but the user\u0027s TikTok app is older than version 31.8.\ninvalid_param: A parameter is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -210,7 +860,17 @@
             }
           },
           "401": {
-            "description": "access_token_invalid: The access_token is invalid or has expired\nscope_not_authorized: The access_token does not bear user\u0027s grant on video.publish or video.upload scope",
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.publish or video.upload scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishContentInitResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "privacy_level_option_mismatch: privacy_level is missing or isn\u0027t one of the privacy_level_options returned by Query Creator Info. Repeated occurrences in a production app suggest a violation of TikTok\u0027s product-use guidance.\nreached_active_user_cap: Your app has reached its daily quota of active publishing users.\nspam_risk_too_many_pending_share: The user has reached the cap on pending uploads. A user can have at most 5 uploads in any 24-hour period that they haven\u0027t yet posted.\nspam_risk_too_many_posts: The user has reached the daily cap for posts made through the API.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nunaudited_client_can_only_post_to_private_accounts: Your app hasn\u0027t passed the Content Posting API audit, so it can post only to private accounts.\nurl_ownership_unverified: The domain or URL prefix of a URL in photo_images isn\u0027t verified for your app.",
             "content": {
               "application/json": {
                 "schema": {
@@ -220,7 +880,7 @@
             }
           },
           "429": {
-            "description": "rate_limit_exceeded: Your request is blocked due to exceeding the API rate limit",
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -230,7 +890,7 @@
             }
           },
           "5XX": {
-            "description": "internal_error: TikTok server or network error. Try again later.",
+            "description": "internal_error: A TikTok server or network error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -262,7 +922,7 @@
         "x-tiktok-scopes": "video.publish",
         "responses": {
           "200": {
-            "description": "Inspect error.code. ok: \nspam_risk_too_many_posts: The daily post cap from the API is reached for the current user.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nreached_active_user_cap: The daily quota for active publishing users from your client is reached.",
+            "description": "Inspect error.code. reached_active_user_cap: Your app has reached its daily quota of active publishing users.\nspam_risk_too_many_posts: The user has reached the daily cap for posts made through the API.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.",
             "content": {
               "application/json": {
                 "schema": {
@@ -272,7 +932,7 @@
             }
           },
           "401": {
-            "description": "access_token_invalid: The access_token is invalid or has expired.\nscope_not_authorized: The access_token does not bear user\u0027s grant on video.publish scope.",
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.publish scope.",
             "content": {
               "application/json": {
                 "schema": {
@@ -282,7 +942,7 @@
             }
           },
           "429": {
-            "description": "rate_limit_exceeded: Your request is blocked due to exceeding the API rate limit.",
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -292,12 +952,114 @@
             }
           },
           "5XX": {
-            "description": ": TikTok server or network error. Try again later.",
+            "description": "N/A: A TikTok server or network error occurred.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PostV2PostPublishCreatorInfoQueryResponse"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/post/publish/collab/invitation/respond/": {
+      "post": {
+        "operationId": "PostV2PostPublishCollabInvitationRespond",
+        "summary": "PostV2PostPublishCollabInvitationRespond",
+        "externalDocs": {
+          "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-respond-to-collab-invitation"
+        },
+        "x-tiktok-scopes": "video.publish , video.collab for the full collab workflow.",
+        "responses": {
+          "200": {
+            "description": "Inspect error.code; an HTTP 200 response can still contain an API error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_params: The post ID is missing or invalid, or invitation_decision is missing or outside the supported values.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "access_token_invalid: The access token is missing, invalid, or expired.\nscope_not_authorized: The token lacks the authorization required for the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "permission_denied: The caller is not an invitee, the post is no longer visible to them, or either account has blocked the other.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "post_not_found: The post could not be found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "state_conflict: The requested decision is incompatible with the invitation\u2019s current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error: The service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV2PostPublishCollabInvitationRespondRequest"
               }
             }
           }
@@ -324,17 +1086,7 @@
             }
           },
           "400": {
-            "description": "invalid_param: Check error message for details.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostV2PostPublishInboxVideoInitResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "spam_risk_too_many_pending_share: The daily upload cap from the API is reached for the current user. To reduce spamming, TikTok limits the number of videos that can be uploaded via API that are not pending approval and posting by the creator. There may be at most 5 pending shares within any 24-hour period.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nurl_ownership_unverified: To use PULL_FROM_URL as the video transfer method, the developer must verify the ownership of the URL prefix or domain. Refer to this doc for more details.",
+            "description": "invalid_param: A parameter is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -344,7 +1096,17 @@
             }
           },
           "401": {
-            "description": "access_token_invalid: The access_token for the TikTok user is invalid or has expired.\nscope_not_authorized: The access_token does not bear user\u0027s grant on video.upload scope.",
+            "description": "access_token_invalid: The access token is invalid or has expired.\nscope_not_authorized: The access token doesn\u0027t carry the user\u0027s grant of the video.upload scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV2PostPublishInboxVideoInitResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "spam_risk_too_many_pending_share: The user has reached the cap on pending uploads. To reduce spam, a user can have at most 5 uploads in any 24-hour period that they haven\u0027t yet posted.\nspam_risk_user_banned_from_posting: The user is banned from making new posts.\nurl_ownership_unverified: source is PULL_FROM_URL , but the domain or URL prefix of video_url isn\u0027t verified for your app.",
             "content": {
               "application/json": {
                 "schema": {
@@ -354,7 +1116,7 @@
             }
           },
           "429": {
-            "description": "rate_limit_exceeded: Your request is blocked due to exceeding the API rate limit.",
+            "description": "rate_limit_exceeded: The request exceeds the rate limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -364,7 +1126,7 @@
             }
           },
           "5XX": {
-            "description": ": TikTok server or network error. Try again later.",
+            "description": "N/A: A TikTok server or network error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -389,6 +1151,117 @@
   },
   "components": {
     "schemas": {
+      "PostV2PostPublishCancelResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
+              },
+              "message": {
+                "type": "string",
+                "description": "A human-readable description of the error."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "The unique identifier for the request. Include this value when contacting support."
+              }
+            },
+            "description": "The error object. error.code is ok if the cancellation request was accepted."
+          }
+        }
+      },
+      "PostV2PostPublishCancelRequest": {
+        "type": "object",
+        "properties": {
+          "publish_id": {
+            "type": "string",
+            "description": "The ID returned when you initialized the post or upload.",
+            "x-tiktok-required": "Yes"
+          }
+        },
+        "required": [
+          "publish_id"
+        ]
+      },
+      "GetV2PostPublishCollabInitiationEligibilityResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "collab_access": {
+                "type": "boolean",
+                "description": "Whether the creator has access to start collabs. Creators qualify through the allowlist or by having at least 50,000 followers."
+              },
+              "collabs_this_month": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Number of collab posts the creator started in the current UTC calendar month. Accepting an invitation does not increase this count."
+              },
+              "collab_limit_reached": {
+                "type": "boolean",
+                "description": "Whether the creator is unable to start another collab this month. Always true when collab_access is false ."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
+      "GetV2PostPublishCheckUsernameResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "valid_username": {
+                "type": "boolean",
+                "description": "Whether the account can be invited. Returns false if the account does not exist, is banned or deactivated, is the caller, or either account has blocked the other."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
       "PostV2PostPublishVideoInitResponse": {
         "type": "object",
         "properties": {
@@ -397,30 +1270,32 @@
             "properties": {
               "publish_id": {
                 "type": "string",
-                "description": "An identifier to track the posting action, which you can use to check the status. The maximum length of this field is 64."
+                "description": "The ID of this posting action. Pass it to Get Post Status to track the post. Maximum length: 64 characters."
               },
               "upload_url": {
                 "type": "string",
-                "description": "The URL provided by TikTok where the video file can be uploaded. The maximum length of this field is 256. This field is only for source=FILE_UPLOAD."
+                "description": "The URL to send the video file to. Returned only when source is FILE_UPLOAD . Valid for 1 hour after it\u0027s issued, so the upload must finish in that time. Maximum length: 256 characters."
               }
-            }
+            },
+            "description": "The identifiers for this post."
           },
           "error": {
             "type": "object",
             "properties": {
               "code": {
                 "type": "string",
-                "description": "You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes ."
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
               },
               "message": {
                 "type": "string",
-                "description": "A human readable description of the error."
+                "description": "A human-readable description of the error."
               },
               "log_id": {
                 "type": "string",
-                "description": "A unique identifier for the execution of this request."
+                "description": "The unique identifier for the request. Include this value when contacting support."
               }
-            }
+            },
+            "description": "The error object. error.code is ok on success."
           }
         }
       },
@@ -432,98 +1307,350 @@
             "properties": {
               "privacy_level": {
                 "type": "string",
-                "description": "Enum of: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS FOLLOWER_OF_CREATOR SELF_ONLY The provided value must match one of the privacy_level_options returned in the /creator_info/query/ API.",
-                "x-tiktok-required": "true"
+                "description": "The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of: \u2022 PUBLIC_TO_EVERYONE : Visible to everyone. \u2022 MUTUAL_FOLLOW_FRIENDS : Visible to accounts that follow each other. \u2022 FOLLOWER_OF_CREATOR : Visible to the creator\u0027s followers. \u2022 SELF_ONLY : Visible only to the creator.",
+                "x-tiktok-required": "Yes"
               },
               "title": {
                 "type": "string",
-                "description": "The video caption. Hashtags (#) and mentions (@) will be matched, or deliminated by spaces or new lines. The maximum length is 2200 in UTF-16 runes. If not specified, the ticket post will not have any captions.",
-                "x-tiktok-required": "false"
+                "description": "The video caption. Hashtags ( # ) and mentions ( @ ) are recognized when separated by spaces or line breaks. Maximum: 2,200 UTF-16 runes. If omitted, the post has no caption.",
+                "x-tiktok-required": "No"
               },
               "disable_duet": {
                 "type": "boolean",
-                "description": "If set to true, other TikTok users will not be allowed to make Duets using this post. The TikTok server disables Duets for private accounts and those who set the Duet permission to \u0022No one\u0022 in their privacy setting.",
-                "x-tiktok-required": "false"
+                "description": "If true , other TikTok users can\u0027t make Duets with the post. If false , the creator\u0027s own setting applies. TikTok always disables Duets for private accounts and for creators who set Duet permission to No one .",
+                "x-tiktok-required": "No"
               },
               "disable_stitch": {
                 "type": "boolean",
-                "description": "If set to true, other TikTok users will not be allowed to make Stitches using this post. The TikTok server disables Stitches for private accounts and those who set the Stitch permission to \u0022No one\u0022 in their privacy setting.",
-                "x-tiktok-required": "false"
+                "description": "If true , other TikTok users can\u0027t make Stitches with the post. If false , the creator\u0027s own setting applies. TikTok always disables Stitches for private accounts and for creators who set Stitch permission to No one .",
+                "x-tiktok-required": "No"
               },
               "disable_comment": {
                 "type": "boolean",
-                "description": "If set to true, other TikTok users will not be allowed to make comments on this post. The TikTok server disables comments for users who set the Comments permission to \u0022No one\u0022 in their privacy setting.",
-                "x-tiktok-required": "false"
+                "description": "If true , other TikTok users can\u0027t comment on the post. If false , the creator\u0027s own setting applies. TikTok always disables comments for creators who set comment permission to No one .",
+                "x-tiktok-required": "No"
               },
               "video_cover_timestamp_ms": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Specifies which frame (measured in milli-seconds) will be used as the video cover. If not set, or the specified value is invalid, the cover is set to the first frame of the uploaded video.",
-                "x-tiktok-required": "false"
+                "description": "The frame to use as the video cover, in milliseconds from the start of the video. If omitted or invalid, TikTok uses the first frame.",
+                "x-tiktok-required": "No"
               },
               "brand_content_toggle": {
                 "type": "boolean",
-                "description": "Set to true if the video is a paid partnership to promote a third-party business.",
-                "x-tiktok-required": "true"
+                "description": "If true , the video is labeled as a paid partnership that promotes a third-party business. If false , it isn\u0027t.",
+                "x-tiktok-required": "Yes"
               },
               "brand_organic_toggle": {
                 "type": "boolean",
-                "description": "Set to true if this video is promoting the creator\u0027s own business.",
-                "x-tiktok-required": "true"
+                "description": "If true , the video is labeled as promoting the creator\u0027s own business. If false , it isn\u0027t.",
+                "x-tiktok-required": "Yes"
               },
               "is_aigc": {
                 "type": "boolean",
-                "description": "Set to true if the video is AI generated content. If set, the video will be labelled with Creator labeled as AI-generated tag in video\u0027s description.",
-                "x-tiktok-required": "false"
+                "description": "If true , the video is labeled Creator labeled as AI-generated in its description. If false , it isn\u0027t.",
+                "x-tiktok-required": "No"
+              },
+              "music_sound_info": {
+                "type": "object",
+                "properties": {
+                  "music_sound_id": {
+                    "type": "string",
+                    "description": "The ID of the song clip to add. Pass a song_clip_id returned by Get Popular Tracks .",
+                    "x-tiktok-required": "Yes"
+                  }
+                },
+                "required": [
+                  "music_sound_id"
+                ],
+                "description": "The track to add to the video, from the Commercial Music Library.",
+                "x-tiktok-required": "No"
+              },
+              "collab": {
+                "type": "object",
+                "properties": {
+                  "invitee_username": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Provide 1 to 5 distinct TikTok usernames without the @ prefix. Exclude the username of the creator publishing the video.",
+                    "x-tiktok-required": "Yes, when collab is present."
+                  }
+                },
+                "description": "Invites other creators to collaborate on the video. Set privacy_level to PUBLIC_TO_EVERYONE when you include this object.",
+                "x-tiktok-required": "No"
               }
             },
             "required": [
               "privacy_level",
               "brand_content_toggle",
               "brand_organic_toggle"
-            ]
+            ],
+            "description": "The post\u0027s caption, privacy level, and interaction settings.",
+            "x-tiktok-required": "Yes"
           },
           "source_info": {
             "type": "object",
             "properties": {
               "source": {
                 "type": "string",
-                "description": "Choose from: PULL_FROM_URL FILE_UPLOAD Learn about the limitations for these file transmission methods .",
-                "x-tiktok-required": "true"
+                "description": "How TikTok gets the video. One of: \u2022 FILE_UPLOAD : You send the file to the returned upload_url . \u2022 PULL_FROM_URL : TikTok downloads the file from video_url . For the requirements of each method, see Transfer Media Files .",
+                "x-tiktok-required": "Yes"
               },
               "video_url": {
                 "type": "string",
-                "description": "A public-accessible URL from which the TikTok server will pull to retrieve the video resource.",
-                "x-tiktok-required": "true for PULL_FROM_URL"
+                "description": "Required when source is PULL_FROM_URL . The URL TikTok downloads the video from. The URL\u0027s domain or URL prefix must be verified for your app.",
+                "x-tiktok-required": "Conditional"
               },
               "video_size": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The size of the to-be-uploaded video file in bytes.",
-                "x-tiktok-required": "true forFILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The size of the video file in bytes.",
+                "x-tiktok-required": "Conditional"
               },
               "chunk_size": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The size of the chunk in bytes.",
-                "x-tiktok-required": "true forFILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The size of each chunk in bytes.",
+                "x-tiktok-required": "Conditional"
               },
               "total_chunk_count": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The total number of chunks.",
-                "x-tiktok-required": "true forFILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The total number of chunks.",
+                "x-tiktok-required": "Conditional"
               }
             },
             "required": [
               "source"
-            ]
+            ],
+            "description": "How TikTok gets the video file.",
+            "x-tiktok-required": "Yes"
           }
         },
         "required": [
           "post_info",
           "source_info"
         ]
+      },
+      "PostV2CollabInvitationStatusGetResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "has_collab": {
+                "type": "boolean",
+                "description": "Whether the video has a collab. For a video without a collab, the invitee list is empty and all counts are zero."
+              },
+              "item_id": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Post ID. Present only when has_collab is true ."
+              },
+              "invitees": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "invitee_username": {
+                      "type": "string",
+                      "description": "Current username of the invitee. Empty if the username is unavailable."
+                    },
+                    "collab_invitation_status": {
+                      "type": "string",
+                      "description": "Current status: pending (awaiting a decision), accepted (joined), declined (declined the invitation), exited (joined and later left), or deleted (removed from the collab)."
+                    }
+                  }
+                },
+                "description": "Invitees in invitation order."
+              },
+              "num_invitees": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Total number of invitees across all five statuses."
+              },
+              "num_pending_invitees": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of invitees who have not responded."
+              },
+              "num_accepted_invitees": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of invitees whose current status is accepted ."
+              },
+              "num_declined_invitees": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Number of invitees whose current status is declined ."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
+      "PostV2CollabInvitationStatusGetRequest": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Positive ID of a video owned by the authorized creator. For Direct Post, use an ID returned in publicaly_available_post_id by Get Post Status.",
+            "x-tiktok-required": "Yes"
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "GetV2DiscoveryCmlTrendingListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "commercial_music_id": {
+                      "type": "string",
+                      "description": "The ID of the track in the Commercial Music Library, as a decimal string."
+                    },
+                    "commercial_music_name": {
+                      "type": "string",
+                      "description": "The title of the track."
+                    },
+                    "artist": {
+                      "type": "string",
+                      "description": "The artist of the track."
+                    },
+                    "duration": {
+                      "type": "integer",
+                      "format": "int32",
+                      "description": "The length of the full track, in seconds."
+                    },
+                    "thumbnail_url": {
+                      "type": "string",
+                      "description": "The URL of the cover thumbnail."
+                    },
+                    "preview_url": {
+                      "type": "string",
+                      "description": "The URL of a preview of the full track. A public CDN URL that doesn\u0027t expire."
+                    },
+                    "genres": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The genres of the track, in UPPER_SNAKE_CASE , such as [\u0022ELECTRONIC\u0022, \u0022HIP_HOP/RAP\u0022] ."
+                    },
+                    "rank_position": {
+                      "type": "string",
+                      "description": "The track\u0027s current rank in the selected country or region, from \u00221\u0022 to \u0022100\u0022 ."
+                    },
+                    "trending_history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "description": "The date, in YYYY-MM-DD format."
+                          },
+                          "rank_position_daily": {
+                            "type": "string",
+                            "description": "The track\u0027s rank on that date, or \u0022NULL\u0022 if the track wasn\u0027t ranked."
+                          }
+                        }
+                      },
+                      "description": "The track\u0027s daily rank for up to the last 30 days."
+                    },
+                    "full_duration_song_clip": {
+                      "type": "object",
+                      "properties": {
+                        "song_clip_id": {
+                          "type": "string",
+                          "description": "The ID of the clip, as a decimal string. Pass it to Post a Video Directly as music_sound_id . In full_duration_song_clip , the value is \u0022-1\u0022 when the track has no full-duration clip."
+                        },
+                        "preview_url": {
+                          "type": "string",
+                          "description": "The URL of a preview of the clip. A public CDN URL that doesn\u0027t expire."
+                        },
+                        "duration": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The length of the clip, in seconds."
+                        }
+                      },
+                      "description": "A clip that covers the full track."
+                    },
+                    "trending_song_clip": {
+                      "type": "object",
+                      "properties": {
+                        "song_clip_id": {
+                          "type": "string",
+                          "description": "The ID of the clip, as a decimal string. Pass it to Post a Video Directly as music_sound_id . In full_duration_song_clip , the value is \u0022-1\u0022 when the track has no full-duration clip."
+                        },
+                        "preview_url": {
+                          "type": "string",
+                          "description": "The URL of a preview of the clip. A public CDN URL that doesn\u0027t expire."
+                        },
+                        "duration": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The length of the clip, in seconds."
+                        }
+                      },
+                      "description": "The clip of the track that has trended in the last 30 days."
+                    }
+                  }
+                },
+                "description": "Up to 100 tracks, ordered by rank_position , starting at \u00221\u0022 . The results aren\u0027t paginated."
+              }
+            },
+            "description": "The trending tracks."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
+              },
+              "message": {
+                "type": "string",
+                "description": "A human-readable description of the error. The text can change, so don\u0027t parse it."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "The unique identifier for the request. Include this value when contacting support."
+              }
+            },
+            "description": "The error object. error.code is ok on success."
+          }
+        }
       },
       "PostV2PostPublishStatusFetchResponse": {
         "type": "object",
@@ -533,11 +1660,11 @@
             "properties": {
               "status": {
                 "type": "string",
-                "description": "The following are the available statuses: PROCESSING_UPLOAD : Only available for FILE_UPLOAD . Indicates that the upload is in process. PROCESSING_DOWNLOAD : Only available for PULL_FROM_URL . Indicates that the download from the URL is in process. SEND_TO_USER_INBOX : Only available when you choose to upload content . Indicates that a notification has been sent to creator\u0027s inbox to complete the draft post using TikTok\u0027s editing flow. PUBLISH_COMPLETE : For the Direct Post , it indicates that the content has been posted. For the Upload Content, it indicates that the user has clicked on the inbox notification and has successfully posted the media using TikTok editing flow. FAILED : Indicates that an error has occurred and the entire process has failed."
+                "description": "The status of the post. One of: \u2022 PROCESSING_UPLOAD : TikTok is receiving the file. Returned only for FILE_UPLOAD . \u2022 PROCESSING_DOWNLOAD : TikTok is downloading the file from the URL. Returned only for PULL_FROM_URL . \u2022 SEND_TO_USER_INBOX : TikTok has sent the user an inbox notification to finish the draft in TikTok\u0027s editing flow. Returned only for uploads. \u2022 PUBLISH_COMPLETE : For a direct post, the content is posted. For an upload, the user has opened the notification and posted the content. \u2022 FAILED : The process failed. See fail_reason ."
               },
               "fail_reason": {
                 "type": "string",
-                "description": "Refer to the fail_reason table to see whether the issue is with the developer, the TikTok creator, or TikTok APIs"
+                "description": "The reason the post failed. Returned only when status is FAILED . See Fail reasons ."
               },
               "publicaly_available_post_id": {
                 "type": "array",
@@ -545,46 +1672,239 @@
                   "type": "integer",
                   "format": "int64"
                 },
-                "description": "post_id is returned only if the post is published for public viewership and has been approved by the TikTok moderation process. Creators may use the uploaded content draft to create multiple pieces of content."
+                "description": "The IDs of the published posts. Returned only after the post is published for public viewing and has passed TikTok\u0027s moderation. A user can create more than one post from one uploaded draft."
               },
               "uploaded_bytes": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The number of bytes uploaded (1-indexed) for FILE_UPLOAD"
+                "description": "The number of bytes TikTok has received. Returned only for FILE_UPLOAD ."
               },
               "downloaded_bytes": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The number of bytes downloaded (1-indexed) for PULL_FROM_URL"
+                "description": "The number of bytes TikTok has downloaded. Returned only for PULL_FROM_URL ."
               }
-            }
+            },
+            "description": "The status of the post."
           },
           "error": {
             "type": "object",
             "properties": {
               "code": {
-                "type": "string"
+                "type": "string",
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "A human-readable description of the error."
               },
               "log_id": {
-                "type": "string"
+                "type": "string",
+                "description": "The unique identifier for the request. Include this value when contacting support."
               }
-            }
+            },
+            "description": "The error object. error.code is ok on success."
           }
-        },
-        "x-schema-source": "documentation-example"
+        }
       },
       "PostV2PostPublishStatusFetchRequest": {
         "type": "object",
         "properties": {
           "publish_id": {
             "type": "string",
-            "x-schema-source": "documented-field-type"
+            "description": "The ID returned when you initialized the post or upload.",
+            "x-tiktok-required": "Yes"
           }
         },
-        "x-schema-source": "documentation-example"
+        "required": [
+          "publish_id"
+        ]
+      },
+      "PostV2PostPublishCollabPostListLeaveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "left_collab": {
+                "type": "boolean",
+                "description": "Returns true when the invitee has left, including a successful repeat request."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
+      "PostV2PostPublishCollabPostListLeaveRequest": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Positive post ID of a collab the authorized creator joined.",
+            "x-tiktok-required": "Yes"
+          }
+        },
+        "required": [
+          "item_id"
+        ]
+      },
+      "GetV2PostPublishCollabPostListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "posts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "ID of the collab video."
+                    },
+                    "is_accepted_invitee": {
+                      "type": "boolean",
+                      "description": "Whether the authorized creator joined as an invitee. A value of false identifies a post they initiated."
+                    },
+                    "active_collaborators": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "active_collaborator_username": {
+                            "type": "string",
+                            "description": "TikTok username of the active collaborator."
+                          },
+                          "active_collaborator_nickname": {
+                            "type": "string",
+                            "description": "Display name of the active collaborator."
+                          }
+                        }
+                      },
+                      "description": "The initiator first, then accepted invitees whose accounts are still eligible. Banned and deactivated accounts are excluded."
+                    },
+                    "collab_video_link": {
+                      "type": "string",
+                      "description": "Public TikTok URL for the video."
+                    },
+                    "collab_video_embed_link": {
+                      "type": "string",
+                      "description": "TikTok embed URL for the video."
+                    },
+                    "item_created_at": {
+                      "type": "string",
+                      "description": "Video publication time as Unix seconds encoded as a decimal string."
+                    }
+                  }
+                },
+                "description": "Collab posts, newest first. Empty when there are no matching posts."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
+      "GetV2PostPublishCollabInvitationResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "invitations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item_id": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "ID of the video associated with this invitation."
+                    },
+                    "initiator_username": {
+                      "type": "string",
+                      "description": "TikTok username of the creator who sent the invitation."
+                    },
+                    "initiator_nickname": {
+                      "type": "string",
+                      "description": "Display name of that creator."
+                    },
+                    "collab_video_link": {
+                      "type": "string",
+                      "description": "Public TikTok URL for the video."
+                    },
+                    "collab_video_embed_link": {
+                      "type": "string",
+                      "description": "TikTok embed URL for the video."
+                    },
+                    "collab_invitation_created_at": {
+                      "type": "string",
+                      "description": "Invitation creation time as Unix seconds encoded as a decimal string. The invitation is created when the video is published."
+                    }
+                  }
+                },
+                "description": "Pending invitations, newest first. Empty when there are no matching invitations."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
       },
       "PostV2PostPublishContentInitResponse": {
         "type": "object",
@@ -594,26 +1914,28 @@
             "properties": {
               "publish_id": {
                 "type": "string",
-                "description": "An identifier to track the posting action, which you can use to check status. The maximum length of this field is 64."
+                "description": "The ID of this posting action. Pass it to Get Post Status to track the post. Maximum length: 64 characters."
               }
-            }
+            },
+            "description": "The identifier for this post."
           },
           "error": {
             "type": "object",
             "properties": {
               "code": {
                 "type": "string",
-                "description": "You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes ."
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
               },
               "message": {
                 "type": "string",
-                "description": "A human-readable description of the error"
+                "description": "A human-readable description of the error."
               },
               "log_id": {
                 "type": "string",
-                "description": "A unique identifier for the execution of this request"
+                "description": "The unique identifier for the request. Include this value when contacting support."
               }
-            }
+            },
+            "description": "The error object. error.code is ok on success."
           }
         }
       },
@@ -622,77 +1944,77 @@
         "properties": {
           "media_type": {
             "type": "string",
-            "description": "Currently only PHOTO is allowed",
-            "x-tiktok-required": "true"
+            "description": "The type of media. Must be PHOTO .",
+            "x-tiktok-required": "Yes"
           },
           "post_mode": {
             "type": "string",
-            "description": "Enum of: DIRECT POST: Directly post the content to TikTok user\u0027s account. MEDIA_UPLOAD: Upload content to TikTok for users to complete the post using TikTok\u0027s editing flow. Users will receive an inbox notification.",
-            "x-tiktok-required": "true"
+            "description": "How the photos reach TikTok. One of: \u2022 DIRECT_POST : Posts the photos directly to the user\u0027s account. \u2022 MEDIA_UPLOAD : Uploads the photos as a draft. The user gets an inbox notification and finishes the post in TikTok\u0027s editing flow.",
+            "x-tiktok-required": "Yes"
           },
           "post_info": {
             "type": "object",
             "properties": {
               "title": {
                 "type": "string",
-                "description": "The post title. The maximum length for photo posts is 90 in UTF-16 runes.",
-                "x-tiktok-required": "false"
+                "description": "The post title. Maximum: 90 UTF-16 runes.",
+                "x-tiktok-required": "No"
               },
               "description": {
                 "type": "string",
-                "description": "The post description. The maximum length for photo posts is 4000 in UTF-16 runes.",
-                "x-tiktok-required": "false"
+                "description": "The post description. Maximum: 4,000 UTF-16 runes.",
+                "x-tiktok-required": "No"
               },
               "privacy_level": {
                 "type": "string",
-                "description": "Enum of: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS FOLLOWER_OF_CREATOR SELF_ONLY The provided value must match one of the privacy_level_options returned in the /creator_info/query/ API.",
-                "x-tiktok-required": "Required for DIRECT POST"
+                "description": "Required when post_mode is DIRECT_POST . The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of: \u2022 PUBLIC_TO_EVERYONE : Visible to everyone. \u2022 MUTUAL_FOLLOW_FRIENDS : Visible to accounts that follow each other. \u2022 FOLLOWER_OF_CREATOR : Visible to the creator\u0027s followers. \u2022 SELF_ONLY : Visible only to the creator.",
+                "x-tiktok-required": "Conditional"
               },
               "disable_comment": {
                 "type": "boolean",
-                "description": "Only works for post_mode = DIRECT POST. If set to true, other TikTok users will not be allowed to make comments on this post.",
-                "x-tiktok-required": "false"
+                "description": "Applies only when post_mode is DIRECT_POST . If true , other TikTok users can\u0027t comment on the post. If false , the creator\u0027s own setting applies.",
+                "x-tiktok-required": "No"
               },
               "auto_add_music": {
                 "type": "boolean",
-                "description": "Only works for post_mode = DIRECT POST. If set to true, recommended music will be automatically added to photos, and users can later choose to change the post\u0027s music in TikTok if they prefer other music.",
-                "x-tiktok-required": "false"
+                "description": "Applies only when post_mode is DIRECT_POST . If true , TikTok adds recommended music to the photos, and the user can change it later in TikTok. If false , no music is added.",
+                "x-tiktok-required": "No"
               },
               "brand_content_toggle": {
                 "type": "boolean",
-                "description": "Only works for post_mode = DIRECT POST. Set to true if the content is a paid partnership to promote a third-party business.",
-                "x-tiktok-required": "true"
+                "description": "Required when post_mode is DIRECT_POST . If true , the post is labeled as a paid partnership that promotes a third-party business. If false , it isn\u0027t.",
+                "x-tiktok-required": "Conditional"
               },
               "brand_organic_toggle": {
                 "type": "boolean",
-                "description": "Only works for post_mode = DIRECT POST. Set to true if this content is promoting the creator\u0027s own business.",
-                "x-tiktok-required": "true"
+                "description": "Required when post_mode is DIRECT_POST . If true , the post is labeled as promoting the creator\u0027s own business. If false , it isn\u0027t.",
+                "x-tiktok-required": "Conditional"
               }
             },
-            "description": "The post information",
-            "x-tiktok-required": "true"
+            "description": "The post\u0027s text, privacy level, and settings.",
+            "x-tiktok-required": "Yes"
           },
           "source_info": {
             "type": "object",
             "properties": {
               "source": {
                 "type": "string",
-                "description": "Only PULL_FROM_URL is allowed",
-                "x-tiktok-required": "true"
+                "description": "How TikTok gets the photos. Must be PULL_FROM_URL .",
+                "x-tiktok-required": "Yes"
               },
               "photo_images": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "An array containing up to 35 photo content URLs. The URLs must be publicly accessible and verified by your app. Learn more about pulling from URLs .",
-                "x-tiktok-required": "true"
+                "description": "The URLs of the photos. Maximum: 35 URLs. Each URL must be publicly accessible, and its domain or URL prefix must be verified for your app .",
+                "x-tiktok-required": "Yes"
               },
               "photo_cover_index": {
                 "type": "integer",
                 "format": "int32",
-                "description": "Indicates the index (starting from 0) of the photo to be used as the cover",
-                "x-tiktok-required": "true"
+                "description": "The index of the photo to use as the cover, starting from 0 .",
+                "x-tiktok-required": "Yes"
               }
             },
             "required": [
@@ -700,13 +2022,13 @@
               "photo_images",
               "photo_cover_index"
             ],
-            "description": "The media source information",
-            "x-tiktok-required": "true"
+            "description": "Where TikTok gets the photos.",
+            "x-tiktok-required": "Yes"
           },
           "is_aigc": {
             "type": "boolean",
-            "description": "Set to \u0060true\u0060 if the photo is AI generated content. If set, the photo will be labeled with an AI-generated tag in the description.",
-            "x-tiktok-required": "false"
+            "description": "If true , the post is labeled with an AI-generated tag in its description. If false , it isn\u0027t.",
+            "x-tiktok-required": "No"
           }
         },
         "required": [
@@ -724,60 +2046,116 @@
             "properties": {
               "creator_avatar_url": {
                 "type": "string",
-                "description": "The URL of the TikTok creator\u0027s avatar with a TTL of 2 hours."
+                "description": "The URL of the creator\u0027s avatar. The URL expires after 2 hours."
               },
               "creator_username": {
                 "type": "string",
-                "description": "The unique ID of the TikTok creator."
+                "description": "The creator\u0027s unique TikTok ID."
               },
               "creator_nickname": {
                 "type": "string",
-                "description": "The nickname of the TikTok creator."
+                "description": "The creator\u0027s nickname."
               },
               "privacy_level_options": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "If the TikTok creator account is public, the available options are: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS SELF_ONLY If the TikTok creator account is private, the available options are: FOLLOWER_OF_CREATOR MUTUAL_FOLLOW_FRIENDS SELF_ONLY"
+                "description": "The privacy levels available to this creator. For a public account, one or more of: \u2022 PUBLIC_TO_EVERYONE \u2022 MUTUAL_FOLLOW_FRIENDS \u2022 SELF_ONLY For a private account, one or more of: \u2022 FOLLOWER_OF_CREATOR \u2022 MUTUAL_FOLLOW_FRIENDS \u2022 SELF_ONLY"
               },
               "comment_disabled": {
                 "type": "boolean",
-                "description": "Returns true if the creator sets the comment interaction to \u0022No one\u0022 in their privacy setting."
+                "description": "true if the creator has set comment interaction to No one in their privacy settings; false otherwise."
               },
               "duet_disabled": {
                 "type": "boolean",
-                "description": "Returns true if the creator account is private or they set the Duet interaction to \u0022No one\u0022 in their privacy setting. IGNORE if your client only sends photo media through this API."
+                "description": "true if the creator\u0027s account is private or the creator has set Duet interaction to No one ; false otherwise. Ignore this field if your app sends only photos."
               },
               "stitch_disabled": {
                 "type": "boolean",
-                "description": "Returns true if the creator account is private or they set the Stitch interaction to \u0022No one\u0022 in their privacy setting. IGNORE if your client only sends photo media through this API."
+                "description": "true if the creator\u0027s account is private or the creator has set Stitch interaction to No one ; false otherwise. Ignore this field if your app sends only photos."
               },
               "max_video_post_duration_sec": {
                 "type": "integer",
                 "format": "int32",
-                "description": "The longest video duration in seconds that the TikTok creator can post. Different users have different maximum video-duration privileges. Developers should use this field to stop video posts that are too long. IGNORE if your client only sends photo media through this API."
+                "description": "The longest video this creator can post, in seconds. Creators have different maximum durations. Use this value to stop the user from posting a video that is too long. Ignore this field if your app sends only photos."
               }
-            }
+            },
+            "description": "The creator\u0027s profile and posting permissions."
           },
           "error": {
             "type": "object",
             "properties": {
               "code": {
                 "type": "string",
-                "description": "You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes ."
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
               },
               "message": {
                 "type": "string",
-                "description": "A human readable description of the error."
+                "description": "A human-readable description of the error."
               },
-              "logid": {
+              "log_id": {
                 "type": "string",
-                "description": "A unique identifier for the execution of this request."
+                "description": "The unique identifier for the request. Include this value when contacting support."
               }
-            }
+            },
+            "description": "The error object. error.code is ok on success."
           }
         }
+      },
+      "PostV2PostPublishCollabInvitationRespondResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "invitation_status": {
+                "type": "string",
+                "description": "Invitation status after the request: accepted or declined ."
+              }
+            },
+            "description": "Contains the result on success."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Result code. A successful request returns ok ."
+              },
+              "message": {
+                "type": "string",
+                "description": "Developer-facing explanation. Empty on success."
+              },
+              "log_id": {
+                "type": "string",
+                "description": "Request identifier. Include it when contacting support."
+              }
+            },
+            "description": "Result code, developer-facing message, and request identifier."
+          }
+        }
+      },
+      "PostV2PostPublishCollabInvitationRespondRequest": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Positive post ID from the selected invitation.",
+            "x-tiktok-required": "Yes"
+          },
+          "invitation_decision": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Decision selected by the invited creator. Send 0 to accept or 1 to decline.",
+            "x-tiktok-required": "Yes"
+          }
+        },
+        "required": [
+          "item_id",
+          "invitation_decision"
+        ]
       },
       "PostV2PostPublishInboxVideoInitResponse": {
         "type": "object",
@@ -787,30 +2165,32 @@
             "properties": {
               "publish_id": {
                 "type": "string",
-                "description": "An identifier to track the posting action, which you can use to check the status. The maximum length of this field is 64."
+                "description": "The ID of this upload. Pass it to Get Post Status to track the upload. Maximum length: 64 characters."
               },
               "upload_url": {
                 "type": "string",
-                "description": "The URL provided by TikTok where the video file can be uploaded. The maximum length of this field is 256. This field is only for source=FILE_UPLOAD ."
+                "description": "The URL to send the video file to. Returned only when source is FILE_UPLOAD . Valid for 1 hour after it\u0027s issued, so the upload must finish in that time. Maximum length: 256 characters."
               }
-            }
+            },
+            "description": "The identifiers for this upload."
           },
           "error": {
             "type": "object",
             "properties": {
               "code": {
                 "type": "string",
-                "description": "You can decide whether the request is successful based on the error code. Any code other than ok indicates the request did not succeed. Learn more about error codes ."
+                "description": "The error code. ok indicates success. Any other value means the request failed. See Error codes ."
               },
               "message": {
                 "type": "string",
-                "description": "A human readable description of the error."
+                "description": "A human-readable description of the error."
               },
               "log_id": {
                 "type": "string",
-                "description": "A unique identifier for the execution of this request."
+                "description": "The unique identifier for the request. Include this value when contacting support."
               }
-            }
+            },
+            "description": "The error object. error.code is ok on success."
           }
         }
       },
@@ -822,36 +2202,38 @@
             "properties": {
               "source": {
                 "type": "string",
-                "description": "The mechanism by which you will provide the video. You can choose from FILE_UPLOAD and PULL_FROM_URL .",
-                "x-tiktok-required": "true"
+                "description": "How TikTok gets the video. One of: \u2022 FILE_UPLOAD : You send the file to the returned upload_url . \u2022 PULL_FROM_URL : TikTok downloads the file from video_url .",
+                "x-tiktok-required": "Yes"
               },
               "video_size": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The size of the video to be uploaded in bytes.",
-                "x-tiktok-required": "true for FILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The size of the video file in bytes.",
+                "x-tiktok-required": "Conditional"
               },
               "chunk_size": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The size of the chunk in bytes.",
-                "x-tiktok-required": "true for FILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The size of each chunk in bytes.",
+                "x-tiktok-required": "Conditional"
               },
               "total_chunk_count": {
                 "type": "integer",
                 "format": "int64",
-                "description": "The total number of chunks.",
-                "x-tiktok-required": "true for FILE_UPLOAD"
+                "description": "Required when source is FILE_UPLOAD . The total number of chunks.",
+                "x-tiktok-required": "Conditional"
               },
               "video_url": {
                 "type": "string",
-                "description": "The URL of the video to be uploaded. The domain or URL prefix of the video_url should already be verified. Learn more about verifying the URL prefix .",
-                "x-tiktok-required": "true for PULL_FROM_URL"
+                "description": "Required when source is PULL_FROM_URL . The URL TikTok downloads the video from. The URL\u0027s domain or URL prefix must already be verified for your app .",
+                "x-tiktok-required": "Conditional"
               }
             },
             "required": [
               "source"
-            ]
+            ],
+            "description": "How TikTok gets the video file.",
+            "x-tiktok-required": "Yes"
           }
         },
         "required": [
@@ -868,24 +2250,60 @@
   },
   "x-documentation-sources": [
     {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-cancel-url-pull",
+      "sha256": "38d58bc2c838a24d76e4ae0817605c40630161d97fadaee20f043de186296b80"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-check-collab-eligibility",
+      "sha256": "00554fd0da2c38b7cecba34eaa3395feb85afebd7d80e9bc9290e8314534846f"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-check-invitee-username",
+      "sha256": "00dc874c37fe8d7c7f054384df5bf7ba7fb8d7a933ecda37672d2ae46469b025"
+    },
+    {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post",
-      "sha256": "e7ccba683797c24712267473dfebfb791af241984596dfbcfb1dde3c0307e487"
+      "sha256": "f5fbbd526bdd928df98f34c820dd7183f25e4da857cd1b2de653170e7d105a53"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-collab-invitation-status",
+      "sha256": "5f66fc270316870d8b2839fcf40a8bda346c60c824e36a56a6e959c7ef1022fc"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-popular-tracks",
+      "sha256": "39e01d3747c34aa66ffe9ef8e4e522632f995a3e9298e5d314004e20d5f8fd63"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-video-status",
-      "sha256": "7992a583a03c945973777b9cd9f78ca31e055ef740a5b1a2f5d42e04d93cb9ac"
+      "sha256": "0d7ebebc470df98d087cb4ad0c451f227ac1b79e08bb23be5029230aaa06f33a"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-leave-a-collaboration",
+      "sha256": "5359f8143047a8b792675937c26dec0d563e98e42cc86f913530f6914fcf2957"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-list-collab-posts",
+      "sha256": "0ae19a9bce965d7ea7cbcf2dfd60a6dcfaba66b6345fc4e7f3509437063eab5c"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-list-pending-collab-invitations",
+      "sha256": "cd79fb8b75e79fb03f46196e7e044e7ddf0efe33f624243a9d64197cd0efd99d"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post",
-      "sha256": "3242ad31ee7843dc200f8c97eff33b44e492153f0b398d32becaa7b417845c52"
+      "sha256": "42b94fd08351d1d9bc7560f0a12d145cc056f661ea3f2cfdf1744425e89b5dba"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-query-creator-info",
-      "sha256": "0bd2736866ff2a14e17b0abb96cd03ad879bf3b36667dcf672b984c4032e5328"
+      "sha256": "92887ece0dc662e76207b144ac2017a682fadee7f64b3c096105e7edf4df9b07"
+    },
+    {
+      "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-respond-to-collab-invitation",
+      "sha256": "20bd5e6b0f245aa360a2dbe8f01ffffd9d160cae5e7dde7f13a7cadbbb8c546e"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-upload-video",
-      "sha256": "1f82bd58dd36bf022959989c32199afd83dc9e931d1afd96f6be7b9a05dfff63"
+      "sha256": "d665cf7859876793c91fe41cc2cf145f79b820ce1ea67470ce9906ebaf10c6b1"
     }
   ]
 }

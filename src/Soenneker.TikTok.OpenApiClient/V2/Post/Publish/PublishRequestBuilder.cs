@@ -2,6 +2,9 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Cancel;
+using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Check_username;
+using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Collab;
 using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Content;
 using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Creator_info;
 using Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Inbox;
@@ -19,6 +22,21 @@ namespace Soenneker.TikTok.OpenApiClient.V2.Post.Publish
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PublishRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The cancel property</summary>
+        public global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Cancel.CancelRequestBuilder Cancel
+        {
+            get => new global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The check_username property</summary>
+        public global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Check_username.Check_usernameRequestBuilder Check_username
+        {
+            get => new global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Check_username.Check_usernameRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The collab property</summary>
+        public global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Collab.CollabRequestBuilder Collab
+        {
+            get => new global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Collab.CollabRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The content property</summary>
         public global::Soenneker.TikTok.OpenApiClient.V2.Post.Publish.Content.ContentRequestBuilder Content
         {

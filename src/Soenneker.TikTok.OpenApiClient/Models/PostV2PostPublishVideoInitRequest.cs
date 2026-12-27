@@ -25,7 +25,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The post_info property</summary>
+        /// <summary>The post&apos;s caption, privacy level, and interaction settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfo? PostInfo { get => _explicitNullValuePostInfo; set { _explicitNullValuePostInfo = value; AdditionalData?.Remove("post_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_info"); else _explicitNullProperties?.Remove("post_info"); } }
@@ -35,7 +35,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfo PostInfo { get => _explicitNullValuePostInfo; set { _explicitNullValuePostInfo = value; AdditionalData?.Remove("post_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_info"); else _explicitNullProperties?.Remove("post_info"); } }
         private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfo _explicitNullValuePostInfo = default!;
 #endif
-        /// <summary>The source_info property</summary>
+        /// <summary>How TikTok gets the video file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestSourceInfo? SourceInfo { get => _explicitNullValueSourceInfo; set { _explicitNullValueSourceInfo = value; AdditionalData?.Remove("source_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_info"); else _explicitNullProperties?.Remove("source_info"); } }

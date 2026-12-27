@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
+    /// <summary>
+    /// The status of the post.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PostV2PostPublishStatusFetchResponseData : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -31,10 +32,10 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The number of bytes downloaded (1-indexed) for PULL_FROM_URL</summary>
+        /// <summary>The number of bytes TikTok has downloaded. Returned only for PULL_FROM_URL .</summary>
         public long? DownloadedBytes { get => _explicitNullValueDownloadedBytes; set { _explicitNullValueDownloadedBytes = value; AdditionalData?.Remove("downloaded_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("downloaded_bytes"); else _explicitNullProperties?.Remove("downloaded_bytes"); } }
         private long? _explicitNullValueDownloadedBytes = default!;
-        /// <summary>Refer to the fail_reason table to see whether the issue is with the developer, the TikTok creator, or TikTok APIs</summary>
+        /// <summary>The reason the post failed. Returned only when status is FAILED . See Fail reasons .</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FailReason { get => _explicitNullValueFailReason; set { _explicitNullValueFailReason = value; AdditionalData?.Remove("fail_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fail_reason"); else _explicitNullProperties?.Remove("fail_reason"); } }
@@ -44,7 +45,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string FailReason { get => _explicitNullValueFailReason; set { _explicitNullValueFailReason = value; AdditionalData?.Remove("fail_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fail_reason"); else _explicitNullProperties?.Remove("fail_reason"); } }
         private string _explicitNullValueFailReason = default!;
 #endif
-        /// <summary>post_id is returned only if the post is published for public viewership and has been approved by the TikTok moderation process. Creators may use the uploaded content draft to create multiple pieces of content.</summary>
+        /// <summary>The IDs of the published posts. Returned only after the post is published for public viewing and has passed TikTok&apos;s moderation. A user can create more than one post from one uploaded draft.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<long?>? PublicalyAvailablePostId { get => _explicitNullValuePublicalyAvailablePostId; set { _explicitNullValuePublicalyAvailablePostId = value; AdditionalData?.Remove("publicaly_available_post_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publicaly_available_post_id"); else _explicitNullProperties?.Remove("publicaly_available_post_id"); } }
@@ -54,7 +55,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public List<long?> PublicalyAvailablePostId { get => _explicitNullValuePublicalyAvailablePostId; set { _explicitNullValuePublicalyAvailablePostId = value; AdditionalData?.Remove("publicaly_available_post_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publicaly_available_post_id"); else _explicitNullProperties?.Remove("publicaly_available_post_id"); } }
         private List<long?> _explicitNullValuePublicalyAvailablePostId = default!;
 #endif
-        /// <summary>The following are the available statuses: PROCESSING_UPLOAD : Only available for FILE_UPLOAD . Indicates that the upload is in process. PROCESSING_DOWNLOAD : Only available for PULL_FROM_URL . Indicates that the download from the URL is in process. SEND_TO_USER_INBOX : Only available when you choose to upload content . Indicates that a notification has been sent to creator&apos;s inbox to complete the draft post using TikTok&apos;s editing flow. PUBLISH_COMPLETE : For the Direct Post , it indicates that the content has been posted. For the Upload Content, it indicates that the user has clicked on the inbox notification and has successfully posted the media using TikTok editing flow. FAILED : Indicates that an error has occurred and the entire process has failed.</summary>
+        /// <summary>The status of the post. One of: • PROCESSING_UPLOAD : TikTok is receiving the file. Returned only for FILE_UPLOAD . • PROCESSING_DOWNLOAD : TikTok is downloading the file from the URL. Returned only for PULL_FROM_URL . • SEND_TO_USER_INBOX : TikTok has sent the user an inbox notification to finish the draft in TikTok&apos;s editing flow. Returned only for uploads. • PUBLISH_COMPLETE : For a direct post, the content is posted. For an upload, the user has opened the notification and posted the content. • FAILED : The process failed. See fail_reason .</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -64,7 +65,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
-        /// <summary>The number of bytes uploaded (1-indexed) for FILE_UPLOAD</summary>
+        /// <summary>The number of bytes TikTok has received. Returned only for FILE_UPLOAD .</summary>
         public long? UploadedBytes { get => _explicitNullValueUploadedBytes; set { _explicitNullValueUploadedBytes = value; AdditionalData?.Remove("uploaded_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uploaded_bytes"); else _explicitNullProperties?.Remove("uploaded_bytes"); } }
         private long? _explicitNullValueUploadedBytes = default!;
         /// <summary>

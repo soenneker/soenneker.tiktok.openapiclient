@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
     /// <summary>
-    /// The post information
+    /// The post&apos;s text, privacy level, and settings.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostV2PostPublishContentInitRequestPostInfo : IAdditionalDataHolder, IParsable
@@ -36,16 +36,16 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Only works for post_mode = DIRECT POST. If set to true, recommended music will be automatically added to photos, and users can later choose to change the post&apos;s music in TikTok if they prefer other music.</summary>
+        /// <summary>Applies only when post_mode is DIRECT_POST . If true , TikTok adds recommended music to the photos, and the user can change it later in TikTok. If false , no music is added.</summary>
         public bool? AutoAddMusic { get => _explicitNullValueAutoAddMusic; set { _explicitNullValueAutoAddMusic = value; AdditionalData?.Remove("auto_add_music"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_add_music"); else _explicitNullProperties?.Remove("auto_add_music"); } }
         private bool? _explicitNullValueAutoAddMusic = default!;
-        /// <summary>Only works for post_mode = DIRECT POST. Set to true if the content is a paid partnership to promote a third-party business.</summary>
+        /// <summary>Required when post_mode is DIRECT_POST . If true , the post is labeled as a paid partnership that promotes a third-party business. If false , it isn&apos;t.</summary>
         public bool? BrandContentToggle { get => _explicitNullValueBrandContentToggle; set { _explicitNullValueBrandContentToggle = value; AdditionalData?.Remove("brand_content_toggle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brand_content_toggle"); else _explicitNullProperties?.Remove("brand_content_toggle"); } }
         private bool? _explicitNullValueBrandContentToggle = default!;
-        /// <summary>Only works for post_mode = DIRECT POST. Set to true if this content is promoting the creator&apos;s own business.</summary>
+        /// <summary>Required when post_mode is DIRECT_POST . If true , the post is labeled as promoting the creator&apos;s own business. If false , it isn&apos;t.</summary>
         public bool? BrandOrganicToggle { get => _explicitNullValueBrandOrganicToggle; set { _explicitNullValueBrandOrganicToggle = value; AdditionalData?.Remove("brand_organic_toggle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brand_organic_toggle"); else _explicitNullProperties?.Remove("brand_organic_toggle"); } }
         private bool? _explicitNullValueBrandOrganicToggle = default!;
-        /// <summary>The post description. The maximum length for photo posts is 4000 in UTF-16 runes.</summary>
+        /// <summary>The post description. Maximum: 4,000 UTF-16 runes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -55,10 +55,10 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>Only works for post_mode = DIRECT POST. If set to true, other TikTok users will not be allowed to make comments on this post.</summary>
+        /// <summary>Applies only when post_mode is DIRECT_POST . If true , other TikTok users can&apos;t comment on the post. If false , the creator&apos;s own setting applies.</summary>
         public bool? DisableComment { get => _explicitNullValueDisableComment; set { _explicitNullValueDisableComment = value; AdditionalData?.Remove("disable_comment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_comment"); else _explicitNullProperties?.Remove("disable_comment"); } }
         private bool? _explicitNullValueDisableComment = default!;
-        /// <summary>Enum of: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS FOLLOWER_OF_CREATOR SELF_ONLY The provided value must match one of the privacy_level_options returned in the /creator_info/query/ API.</summary>
+        /// <summary>Required when post_mode is DIRECT_POST . The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of: • PUBLIC_TO_EVERYONE : Visible to everyone. • MUTUAL_FOLLOW_FRIENDS : Visible to accounts that follow each other. • FOLLOWER_OF_CREATOR : Visible to the creator&apos;s followers. • SELF_ONLY : Visible only to the creator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrivacyLevel { get => _explicitNullValuePrivacyLevel; set { _explicitNullValuePrivacyLevel = value; AdditionalData?.Remove("privacy_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level"); else _explicitNullProperties?.Remove("privacy_level"); } }
@@ -68,7 +68,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string PrivacyLevel { get => _explicitNullValuePrivacyLevel; set { _explicitNullValuePrivacyLevel = value; AdditionalData?.Remove("privacy_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level"); else _explicitNullProperties?.Remove("privacy_level"); } }
         private string _explicitNullValuePrivacyLevel = default!;
 #endif
-        /// <summary>The post title. The maximum length for photo posts is 90 in UTF-16 runes.</summary>
+        /// <summary>The post title. Maximum: 90 UTF-16 runes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }

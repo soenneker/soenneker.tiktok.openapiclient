@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.TikTok.OpenApiClient.V2.Collab;
+using Soenneker.TikTok.OpenApiClient.V2.Discovery;
 using Soenneker.TikTok.OpenApiClient.V2.Post;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +17,16 @@ namespace Soenneker.TikTok.OpenApiClient.V2
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class V2RequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The collab property</summary>
+        public global::Soenneker.TikTok.OpenApiClient.V2.Collab.CollabRequestBuilder Collab
+        {
+            get => new global::Soenneker.TikTok.OpenApiClient.V2.Collab.CollabRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The discovery property</summary>
+        public global::Soenneker.TikTok.OpenApiClient.V2.Discovery.DiscoveryRequestBuilder Discovery
+        {
+            get => new global::Soenneker.TikTok.OpenApiClient.V2.Discovery.DiscoveryRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The postPath property</summary>
         public global::Soenneker.TikTok.OpenApiClient.V2.Post.PostRequestBuilder PostPath
         {

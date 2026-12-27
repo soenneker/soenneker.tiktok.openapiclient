@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
+    /// <summary>
+    /// The identifiers for this upload.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PostV2PostPublishInboxVideoInitResponseData : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -25,7 +26,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>An identifier to track the posting action, which you can use to check the status. The maximum length of this field is 64.</summary>
+        /// <summary>The ID of this upload. Pass it to Get Post Status to track the upload. Maximum length: 64 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublishId { get => _explicitNullValuePublishId; set { _explicitNullValuePublishId = value; AdditionalData?.Remove("publish_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publish_id"); else _explicitNullProperties?.Remove("publish_id"); } }
@@ -35,7 +36,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string PublishId { get => _explicitNullValuePublishId; set { _explicitNullValuePublishId = value; AdditionalData?.Remove("publish_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publish_id"); else _explicitNullProperties?.Remove("publish_id"); } }
         private string _explicitNullValuePublishId = default!;
 #endif
-        /// <summary>The URL provided by TikTok where the video file can be uploaded. The maximum length of this field is 256. This field is only for source=FILE_UPLOAD .</summary>
+        /// <summary>The URL to send the video file to. Returned only when source is FILE_UPLOAD . Valid for 1 hour after it&apos;s issued, so the upload must finish in that time. Maximum length: 256 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UploadUrl { get => _explicitNullValueUploadUrl; set { _explicitNullValueUploadUrl = value; AdditionalData?.Remove("upload_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upload_url"); else _explicitNullProperties?.Remove("upload_url"); } }

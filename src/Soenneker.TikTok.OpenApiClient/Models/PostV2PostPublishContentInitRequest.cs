@@ -31,10 +31,10 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Set to `true` if the photo is AI generated content. If set, the photo will be labeled with an AI-generated tag in the description.</summary>
+        /// <summary>If true , the post is labeled with an AI-generated tag in its description. If false , it isn&apos;t.</summary>
         public bool? IsAigc { get => _explicitNullValueIsAigc; set { _explicitNullValueIsAigc = value; AdditionalData?.Remove("is_aigc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_aigc"); else _explicitNullProperties?.Remove("is_aigc"); } }
         private bool? _explicitNullValueIsAigc = default!;
-        /// <summary>Currently only PHOTO is allowed</summary>
+        /// <summary>The type of media. Must be PHOTO .</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; AdditionalData?.Remove("media_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
@@ -44,7 +44,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string MediaType { get => _explicitNullValueMediaType; set { _explicitNullValueMediaType = value; AdditionalData?.Remove("media_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_type"); else _explicitNullProperties?.Remove("media_type"); } }
         private string _explicitNullValueMediaType = default!;
 #endif
-        /// <summary>The post information</summary>
+        /// <summary>The post&apos;s text, privacy level, and settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishContentInitRequestPostInfo? PostInfo { get => _explicitNullValuePostInfo; set { _explicitNullValuePostInfo = value; AdditionalData?.Remove("post_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_info"); else _explicitNullProperties?.Remove("post_info"); } }
@@ -54,7 +54,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishContentInitRequestPostInfo PostInfo { get => _explicitNullValuePostInfo; set { _explicitNullValuePostInfo = value; AdditionalData?.Remove("post_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_info"); else _explicitNullProperties?.Remove("post_info"); } }
         private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishContentInitRequestPostInfo _explicitNullValuePostInfo = default!;
 #endif
-        /// <summary>Enum of: DIRECT POST: Directly post the content to TikTok user&apos;s account. MEDIA_UPLOAD: Upload content to TikTok for users to complete the post using TikTok&apos;s editing flow. Users will receive an inbox notification.</summary>
+        /// <summary>How the photos reach TikTok. One of: • DIRECT_POST : Posts the photos directly to the user&apos;s account. • MEDIA_UPLOAD : Uploads the photos as a draft. The user gets an inbox notification and finishes the post in TikTok&apos;s editing flow.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PostMode { get => _explicitNullValuePostMode; set { _explicitNullValuePostMode = value; AdditionalData?.Remove("post_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_mode"); else _explicitNullProperties?.Remove("post_mode"); } }
@@ -64,7 +64,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string PostMode { get => _explicitNullValuePostMode; set { _explicitNullValuePostMode = value; AdditionalData?.Remove("post_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_mode"); else _explicitNullProperties?.Remove("post_mode"); } }
         private string _explicitNullValuePostMode = default!;
 #endif
-        /// <summary>The media source information</summary>
+        /// <summary>Where TikTok gets the photos.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishContentInitRequestSourceInfo? SourceInfo { get => _explicitNullValueSourceInfo; set { _explicitNullValueSourceInfo = value; AdditionalData?.Remove("source_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_info"); else _explicitNullProperties?.Remove("source_info"); } }

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
+    /// <summary>
+    /// The creator&apos;s profile and posting permissions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PostV2PostPublishCreatorInfoQueryResponseData : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -37,10 +38,10 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Returns true if the creator sets the comment interaction to &quot;No one&quot; in their privacy setting.</summary>
+        /// <summary>true if the creator has set comment interaction to No one in their privacy settings; false otherwise.</summary>
         public bool? CommentDisabled { get => _explicitNullValueCommentDisabled; set { _explicitNullValueCommentDisabled = value; AdditionalData?.Remove("comment_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comment_disabled"); else _explicitNullProperties?.Remove("comment_disabled"); } }
         private bool? _explicitNullValueCommentDisabled = default!;
-        /// <summary>The URL of the TikTok creator&apos;s avatar with a TTL of 2 hours.</summary>
+        /// <summary>The URL of the creator&apos;s avatar. The URL expires after 2 hours.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreatorAvatarUrl { get => _explicitNullValueCreatorAvatarUrl; set { _explicitNullValueCreatorAvatarUrl = value; AdditionalData?.Remove("creator_avatar_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_avatar_url"); else _explicitNullProperties?.Remove("creator_avatar_url"); } }
@@ -50,7 +51,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string CreatorAvatarUrl { get => _explicitNullValueCreatorAvatarUrl; set { _explicitNullValueCreatorAvatarUrl = value; AdditionalData?.Remove("creator_avatar_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_avatar_url"); else _explicitNullProperties?.Remove("creator_avatar_url"); } }
         private string _explicitNullValueCreatorAvatarUrl = default!;
 #endif
-        /// <summary>The nickname of the TikTok creator.</summary>
+        /// <summary>The creator&apos;s nickname.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreatorNickname { get => _explicitNullValueCreatorNickname; set { _explicitNullValueCreatorNickname = value; AdditionalData?.Remove("creator_nickname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_nickname"); else _explicitNullProperties?.Remove("creator_nickname"); } }
@@ -60,7 +61,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string CreatorNickname { get => _explicitNullValueCreatorNickname; set { _explicitNullValueCreatorNickname = value; AdditionalData?.Remove("creator_nickname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_nickname"); else _explicitNullProperties?.Remove("creator_nickname"); } }
         private string _explicitNullValueCreatorNickname = default!;
 #endif
-        /// <summary>The unique ID of the TikTok creator.</summary>
+        /// <summary>The creator&apos;s unique TikTok ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreatorUsername { get => _explicitNullValueCreatorUsername; set { _explicitNullValueCreatorUsername = value; AdditionalData?.Remove("creator_username"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_username"); else _explicitNullProperties?.Remove("creator_username"); } }
@@ -70,13 +71,13 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string CreatorUsername { get => _explicitNullValueCreatorUsername; set { _explicitNullValueCreatorUsername = value; AdditionalData?.Remove("creator_username"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("creator_username"); else _explicitNullProperties?.Remove("creator_username"); } }
         private string _explicitNullValueCreatorUsername = default!;
 #endif
-        /// <summary>Returns true if the creator account is private or they set the Duet interaction to &quot;No one&quot; in their privacy setting. IGNORE if your client only sends photo media through this API.</summary>
+        /// <summary>true if the creator&apos;s account is private or the creator has set Duet interaction to No one ; false otherwise. Ignore this field if your app sends only photos.</summary>
         public bool? DuetDisabled { get => _explicitNullValueDuetDisabled; set { _explicitNullValueDuetDisabled = value; AdditionalData?.Remove("duet_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duet_disabled"); else _explicitNullProperties?.Remove("duet_disabled"); } }
         private bool? _explicitNullValueDuetDisabled = default!;
-        /// <summary>The longest video duration in seconds that the TikTok creator can post. Different users have different maximum video-duration privileges. Developers should use this field to stop video posts that are too long. IGNORE if your client only sends photo media through this API.</summary>
+        /// <summary>The longest video this creator can post, in seconds. Creators have different maximum durations. Use this value to stop the user from posting a video that is too long. Ignore this field if your app sends only photos.</summary>
         public int? MaxVideoPostDurationSec { get => _explicitNullValueMaxVideoPostDurationSec; set { _explicitNullValueMaxVideoPostDurationSec = value; AdditionalData?.Remove("max_video_post_duration_sec"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_video_post_duration_sec"); else _explicitNullProperties?.Remove("max_video_post_duration_sec"); } }
         private int? _explicitNullValueMaxVideoPostDurationSec = default!;
-        /// <summary>If the TikTok creator account is public, the available options are: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS SELF_ONLY If the TikTok creator account is private, the available options are: FOLLOWER_OF_CREATOR MUTUAL_FOLLOW_FRIENDS SELF_ONLY</summary>
+        /// <summary>The privacy levels available to this creator. For a public account, one or more of: • PUBLIC_TO_EVERYONE • MUTUAL_FOLLOW_FRIENDS • SELF_ONLY For a private account, one or more of: • FOLLOWER_OF_CREATOR • MUTUAL_FOLLOW_FRIENDS • SELF_ONLY</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? PrivacyLevelOptions { get => _explicitNullValuePrivacyLevelOptions; set { _explicitNullValuePrivacyLevelOptions = value; AdditionalData?.Remove("privacy_level_options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level_options"); else _explicitNullProperties?.Remove("privacy_level_options"); } }
@@ -86,7 +87,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public List<string> PrivacyLevelOptions { get => _explicitNullValuePrivacyLevelOptions; set { _explicitNullValuePrivacyLevelOptions = value; AdditionalData?.Remove("privacy_level_options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level_options"); else _explicitNullProperties?.Remove("privacy_level_options"); } }
         private List<string> _explicitNullValuePrivacyLevelOptions = default!;
 #endif
-        /// <summary>Returns true if the creator account is private or they set the Stitch interaction to &quot;No one&quot; in their privacy setting. IGNORE if your client only sends photo media through this API.</summary>
+        /// <summary>true if the creator&apos;s account is private or the creator has set Stitch interaction to No one ; false otherwise. Ignore this field if your app sends only photos.</summary>
         public bool? StitchDisabled { get => _explicitNullValueStitchDisabled; set { _explicitNullValueStitchDisabled = value; AdditionalData?.Remove("stitch_disabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stitch_disabled"); else _explicitNullProperties?.Remove("stitch_disabled"); } }
         private bool? _explicitNullValueStitchDisabled = default!;
         /// <summary>

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
+    /// <summary>
+    /// The post&apos;s caption, privacy level, and interaction settings.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PostV2PostPublishVideoInitRequestPostInfo : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -21,6 +22,8 @@ namespace Soenneker.TikTok.OpenApiClient.Models
             else if (parseNode.GetChildNode("brand_content_toggle") is { } nullNodeBrandContentToggle && nullNodeBrandContentToggle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrandContentToggle = null;
             if (parseNode.GetChildNode("brand_organic_toggle") is null) { _explicitNullValueBrandOrganicToggle = default!; _explicitNullProperties?.Remove("brand_organic_toggle"); }
             else if (parseNode.GetChildNode("brand_organic_toggle") is { } nullNodeBrandOrganicToggle && nullNodeBrandOrganicToggle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrandOrganicToggle = null;
+            if (parseNode.GetChildNode("collab") is null) { _explicitNullValueCollab = default!; _explicitNullProperties?.Remove("collab"); }
+            else if (parseNode.GetChildNode("collab") is { } nullNodeCollab && nullNodeCollab.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Collab = null;
             if (parseNode.GetChildNode("disable_comment") is null) { _explicitNullValueDisableComment = default!; _explicitNullProperties?.Remove("disable_comment"); }
             else if (parseNode.GetChildNode("disable_comment") is { } nullNodeDisableComment && nullNodeDisableComment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableComment = null;
             if (parseNode.GetChildNode("disable_duet") is null) { _explicitNullValueDisableDuet = default!; _explicitNullProperties?.Remove("disable_duet"); }
@@ -29,6 +32,8 @@ namespace Soenneker.TikTok.OpenApiClient.Models
             else if (parseNode.GetChildNode("disable_stitch") is { } nullNodeDisableStitch && nullNodeDisableStitch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisableStitch = null;
             if (parseNode.GetChildNode("is_aigc") is null) { _explicitNullValueIsAigc = default!; _explicitNullProperties?.Remove("is_aigc"); }
             else if (parseNode.GetChildNode("is_aigc") is { } nullNodeIsAigc && nullNodeIsAigc.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsAigc = null;
+            if (parseNode.GetChildNode("music_sound_info") is null) { _explicitNullValueMusicSoundInfo = default!; _explicitNullProperties?.Remove("music_sound_info"); }
+            else if (parseNode.GetChildNode("music_sound_info") is { } nullNodeMusicSoundInfo && nullNodeMusicSoundInfo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MusicSoundInfo = null;
             if (parseNode.GetChildNode("privacy_level") is null) { _explicitNullValuePrivacyLevel = default!; _explicitNullProperties?.Remove("privacy_level"); }
             else if (parseNode.GetChildNode("privacy_level") is { } nullNodePrivacyLevel && nullNodePrivacyLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrivacyLevel = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
@@ -39,25 +44,45 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Set to true if the video is a paid partnership to promote a third-party business.</summary>
+        /// <summary>If true , the video is labeled as a paid partnership that promotes a third-party business. If false , it isn&apos;t.</summary>
         public bool? BrandContentToggle { get => _explicitNullValueBrandContentToggle; set { _explicitNullValueBrandContentToggle = value; AdditionalData?.Remove("brand_content_toggle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brand_content_toggle"); else _explicitNullProperties?.Remove("brand_content_toggle"); } }
         private bool? _explicitNullValueBrandContentToggle = default!;
-        /// <summary>Set to true if this video is promoting the creator&apos;s own business.</summary>
+        /// <summary>If true , the video is labeled as promoting the creator&apos;s own business. If false , it isn&apos;t.</summary>
         public bool? BrandOrganicToggle { get => _explicitNullValueBrandOrganicToggle; set { _explicitNullValueBrandOrganicToggle = value; AdditionalData?.Remove("brand_organic_toggle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("brand_organic_toggle"); else _explicitNullProperties?.Remove("brand_organic_toggle"); } }
         private bool? _explicitNullValueBrandOrganicToggle = default!;
-        /// <summary>If set to true, other TikTok users will not be allowed to make comments on this post. The TikTok server disables comments for users who set the Comments permission to &quot;No one&quot; in their privacy setting.</summary>
+        /// <summary>Invites other creators to collaborate on the video. Set privacy_level to PUBLIC_TO_EVERYONE when you include this object.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab? Collab { get => _explicitNullValueCollab; set { _explicitNullValueCollab = value; AdditionalData?.Remove("collab"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("collab"); else _explicitNullProperties?.Remove("collab"); } }
+        private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab? _explicitNullValueCollab = default!;
+#nullable restore
+#else
+        public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab Collab { get => _explicitNullValueCollab; set { _explicitNullValueCollab = value; AdditionalData?.Remove("collab"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("collab"); else _explicitNullProperties?.Remove("collab"); } }
+        private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab _explicitNullValueCollab = default!;
+#endif
+        /// <summary>If true , other TikTok users can&apos;t comment on the post. If false , the creator&apos;s own setting applies. TikTok always disables comments for creators who set comment permission to No one .</summary>
         public bool? DisableComment { get => _explicitNullValueDisableComment; set { _explicitNullValueDisableComment = value; AdditionalData?.Remove("disable_comment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_comment"); else _explicitNullProperties?.Remove("disable_comment"); } }
         private bool? _explicitNullValueDisableComment = default!;
-        /// <summary>If set to true, other TikTok users will not be allowed to make Duets using this post. The TikTok server disables Duets for private accounts and those who set the Duet permission to &quot;No one&quot; in their privacy setting.</summary>
+        /// <summary>If true , other TikTok users can&apos;t make Duets with the post. If false , the creator&apos;s own setting applies. TikTok always disables Duets for private accounts and for creators who set Duet permission to No one .</summary>
         public bool? DisableDuet { get => _explicitNullValueDisableDuet; set { _explicitNullValueDisableDuet = value; AdditionalData?.Remove("disable_duet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_duet"); else _explicitNullProperties?.Remove("disable_duet"); } }
         private bool? _explicitNullValueDisableDuet = default!;
-        /// <summary>If set to true, other TikTok users will not be allowed to make Stitches using this post. The TikTok server disables Stitches for private accounts and those who set the Stitch permission to &quot;No one&quot; in their privacy setting.</summary>
+        /// <summary>If true , other TikTok users can&apos;t make Stitches with the post. If false , the creator&apos;s own setting applies. TikTok always disables Stitches for private accounts and for creators who set Stitch permission to No one .</summary>
         public bool? DisableStitch { get => _explicitNullValueDisableStitch; set { _explicitNullValueDisableStitch = value; AdditionalData?.Remove("disable_stitch"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disable_stitch"); else _explicitNullProperties?.Remove("disable_stitch"); } }
         private bool? _explicitNullValueDisableStitch = default!;
-        /// <summary>Set to true if the video is AI generated content. If set, the video will be labelled with Creator labeled as AI-generated tag in video&apos;s description.</summary>
+        /// <summary>If true , the video is labeled Creator labeled as AI-generated in its description. If false , it isn&apos;t.</summary>
         public bool? IsAigc { get => _explicitNullValueIsAigc; set { _explicitNullValueIsAigc = value; AdditionalData?.Remove("is_aigc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_aigc"); else _explicitNullProperties?.Remove("is_aigc"); } }
         private bool? _explicitNullValueIsAigc = default!;
-        /// <summary>Enum of: PUBLIC_TO_EVERYONE MUTUAL_FOLLOW_FRIENDS FOLLOWER_OF_CREATOR SELF_ONLY The provided value must match one of the privacy_level_options returned in the /creator_info/query/ API.</summary>
+        /// <summary>The track to add to the video, from the Commercial Music Library.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo? MusicSoundInfo { get => _explicitNullValueMusicSoundInfo; set { _explicitNullValueMusicSoundInfo = value; AdditionalData?.Remove("music_sound_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("music_sound_info"); else _explicitNullProperties?.Remove("music_sound_info"); } }
+        private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo? _explicitNullValueMusicSoundInfo = default!;
+#nullable restore
+#else
+        public global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo MusicSoundInfo { get => _explicitNullValueMusicSoundInfo; set { _explicitNullValueMusicSoundInfo = value; AdditionalData?.Remove("music_sound_info"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("music_sound_info"); else _explicitNullProperties?.Remove("music_sound_info"); } }
+        private global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo _explicitNullValueMusicSoundInfo = default!;
+#endif
+        /// <summary>The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of: • PUBLIC_TO_EVERYONE : Visible to everyone. • MUTUAL_FOLLOW_FRIENDS : Visible to accounts that follow each other. • FOLLOWER_OF_CREATOR : Visible to the creator&apos;s followers. • SELF_ONLY : Visible only to the creator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrivacyLevel { get => _explicitNullValuePrivacyLevel; set { _explicitNullValuePrivacyLevel = value; AdditionalData?.Remove("privacy_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level"); else _explicitNullProperties?.Remove("privacy_level"); } }
@@ -67,7 +92,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string PrivacyLevel { get => _explicitNullValuePrivacyLevel; set { _explicitNullValuePrivacyLevel = value; AdditionalData?.Remove("privacy_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacy_level"); else _explicitNullProperties?.Remove("privacy_level"); } }
         private string _explicitNullValuePrivacyLevel = default!;
 #endif
-        /// <summary>The video caption. Hashtags (#) and mentions (@) will be matched, or deliminated by spaces or new lines. The maximum length is 2200 in UTF-16 runes. If not specified, the ticket post will not have any captions.</summary>
+        /// <summary>The video caption. Hashtags ( # ) and mentions ( @ ) are recognized when separated by spaces or line breaks. Maximum: 2,200 UTF-16 runes. If omitted, the post has no caption.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -77,7 +102,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
-        /// <summary>Specifies which frame (measured in milli-seconds) will be used as the video cover. If not set, or the specified value is invalid, the cover is set to the first frame of the uploaded video.</summary>
+        /// <summary>The frame to use as the video cover, in milliseconds from the start of the video. If omitted or invalid, TikTok uses the first frame.</summary>
         public int? VideoCoverTimestampMs { get => _explicitNullValueVideoCoverTimestampMs; set { _explicitNullValueVideoCoverTimestampMs = value; AdditionalData?.Remove("video_cover_timestamp_ms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("video_cover_timestamp_ms"); else _explicitNullProperties?.Remove("video_cover_timestamp_ms"); } }
         private int? _explicitNullValueVideoCoverTimestampMs = default!;
         /// <summary>
@@ -103,14 +128,16 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "brand_content_toggle", n => { BrandContentToggle = n.GetBoolValue(); } },
                 { "brand_organic_toggle", n => { BrandOrganicToggle = n.GetBoolValue(); } },
+                { "collab", n => { Collab = n.GetObjectValue<global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab>(global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab.CreateFromDiscriminatorValue); } },
                 { "disable_comment", n => { DisableComment = n.GetBoolValue(); } },
                 { "disable_duet", n => { DisableDuet = n.GetBoolValue(); } },
                 { "disable_stitch", n => { DisableStitch = n.GetBoolValue(); } },
                 { "is_aigc", n => { IsAigc = n.GetBoolValue(); } },
+                { "music_sound_info", n => { MusicSoundInfo = n.GetObjectValue<global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo>(global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo.CreateFromDiscriminatorValue); } },
                 { "privacy_level", n => { PrivacyLevel = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "video_cover_timestamp_ms", n => { VideoCoverTimestampMs = n.GetIntValue(); } },
@@ -125,10 +152,12 @@ namespace Soenneker.TikTok.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("brand_content_toggle", BrandContentToggle);
             writer.WriteBoolValue("brand_organic_toggle", BrandOrganicToggle);
+            writer.WriteObjectValue<global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoCollab>("collab", Collab);
             writer.WriteBoolValue("disable_comment", DisableComment);
             writer.WriteBoolValue("disable_duet", DisableDuet);
             writer.WriteBoolValue("disable_stitch", DisableStitch);
             writer.WriteBoolValue("is_aigc", IsAigc);
+            writer.WriteObjectValue<global::Soenneker.TikTok.OpenApiClient.Models.PostV2PostPublishVideoInitRequestPostInfoMusicSoundInfo>("music_sound_info", MusicSoundInfo);
             writer.WriteStringValue("privacy_level", PrivacyLevel);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("video_cover_timestamp_ms", VideoCoverTimestampMs);

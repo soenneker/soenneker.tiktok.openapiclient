@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "91DF573C94D077F87658D6C9736E28C3BF3BBFEEE3547C131D5047CF3543A74FE446E7AA2708FAFD9F5BA11F1AD7D67BEA54AE2BEBC87EC92E55F095EB9A7A31",
+  "descriptionHash": "336AF1B22FA8D63E2AD32E08FBB84B32D05E5C6BB42D81B6001C9EC154F708E6360DEA571B6515877499C5FC16AC0A6BA599A45B8534CA0E52FC8869381F077F",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "TikTokOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.TikTok.OpenApiClient",

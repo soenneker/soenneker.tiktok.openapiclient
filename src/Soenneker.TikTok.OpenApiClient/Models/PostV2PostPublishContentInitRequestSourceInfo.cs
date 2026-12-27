@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.TikTok.OpenApiClient.Models
 {
     /// <summary>
-    /// The media source information
+    /// Where TikTok gets the photos.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostV2PostPublishContentInitRequestSourceInfo : IAdditionalDataHolder, IParsable
@@ -28,10 +28,10 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Indicates the index (starting from 0) of the photo to be used as the cover</summary>
+        /// <summary>The index of the photo to use as the cover, starting from 0 .</summary>
         public int? PhotoCoverIndex { get => _explicitNullValuePhotoCoverIndex; set { _explicitNullValuePhotoCoverIndex = value; AdditionalData?.Remove("photo_cover_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("photo_cover_index"); else _explicitNullProperties?.Remove("photo_cover_index"); } }
         private int? _explicitNullValuePhotoCoverIndex = default!;
-        /// <summary>An array containing up to 35 photo content URLs. The URLs must be publicly accessible and verified by your app. Learn more about pulling from URLs .</summary>
+        /// <summary>The URLs of the photos. Maximum: 35 URLs. Each URL must be publicly accessible, and its domain or URL prefix must be verified for your app .</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? PhotoImages { get => _explicitNullValuePhotoImages; set { _explicitNullValuePhotoImages = value; AdditionalData?.Remove("photo_images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("photo_images"); else _explicitNullProperties?.Remove("photo_images"); } }
@@ -41,7 +41,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
         public List<string> PhotoImages { get => _explicitNullValuePhotoImages; set { _explicitNullValuePhotoImages = value; AdditionalData?.Remove("photo_images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("photo_images"); else _explicitNullProperties?.Remove("photo_images"); } }
         private List<string> _explicitNullValuePhotoImages = default!;
 #endif
-        /// <summary>Only PULL_FROM_URL is allowed</summary>
+        /// <summary>How TikTok gets the photos. Must be PULL_FROM_URL .</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }

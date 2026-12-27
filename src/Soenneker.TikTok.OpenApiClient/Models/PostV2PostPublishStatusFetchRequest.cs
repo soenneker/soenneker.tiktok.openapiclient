@@ -23,7 +23,7 @@ namespace Soenneker.TikTok.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The publish_id property</summary>
+        /// <summary>The ID returned when you initialized the post or upload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PublishId { get => _explicitNullValuePublishId; set { _explicitNullValuePublishId = value; AdditionalData?.Remove("publish_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publish_id"); else _explicitNullProperties?.Remove("publish_id"); } }
