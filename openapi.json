@@ -2263,7 +2263,7 @@
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post",
-      "sha256": "f5fbbd526bdd928df98f34c820dd7183f25e4da857cd1b2de653170e7d105a53"
+      "sha256": "99536ead39efdac433c33df9af29a2dbed09f08c751e08f99707a5fa02671b3c"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-collab-invitation-status",
@@ -2287,7 +2287,7 @@
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-list-pending-collab-invitations",
-      "sha256": "cd79fb8b75e79fb03f46196e7e044e7ddf0efe33f624243a9d64197cd0efd99d"
+      "sha256": "3d57f700bafcedc1b1233956ce5fd0a8cc49fbfc8b405e048cfab84415e5b3ef"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post",
