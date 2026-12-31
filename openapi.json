@@ -2275,7 +2275,7 @@
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-get-video-status",
-      "sha256": "0d7ebebc470df98d087cb4ad0c451f227ac1b79e08bb23be5029230aaa06f33a"
+      "sha256": "37ae5b304e159bacbd156fe0b67f42795ed01c34b9d62943cde5294cedd242e4"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-leave-a-collaboration",
@@ -2295,7 +2295,7 @@
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-query-creator-info",
-      "sha256": "92887ece0dc662e76207b144ac2017a682fadee7f64b3c096105e7edf4df9b07"
+      "sha256": "97fd247fc4bbcb87742cfa013e3789d89886c2ee75e480210c994585e3c6cad2"
     },
     {
       "url": "https://developers.tiktok.com/docs/en/content-posting-api-reference-respond-to-collab-invitation",
